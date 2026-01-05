@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>LabNa - Laboratório de Neuroquímica</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+    .labna-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+@keyframes labnaPulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+.labna-bg {
+    animation: labnaPulse 18s ease-in-out infinite;
+}
+
+
+
+
+    /* ===== BACKGROUND CONCEITUAL GLOBAL ===== */
+body {
+    background:
+        radial-gradient(circle at 10% 20%, rgba(13,27,126,0.08), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(13,27,126,0.06), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+}
+
+/* Header com leve destaque */
+.hero {
+    position: relative;
+    z-index: 1;
+}
+
+/* Section sobre com destaque visual */
+#sobre {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(13,27,126,0.10), transparent 45%),
+        #ffffff;
+}
+
+/* Footer com identidade visual forte */
+.footer-bg {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15), transparent 40%),
+        linear-gradient(135deg, #0d1b7e, #09135c);
+    color: #ffffff;
+}
+
+/* Ícones do footer */
+.footer-bg .social-icons a {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-left: 14px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-bg .social-icons a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* Header */
+        .hero {
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            color: #0d1b7e;
+        }
+
+        .hero p {
+            color: #555;
+        }
+
+        .btn-primary {
+            background-color: #0d1b7e;
+            border: none;
+        }
+
+        /* Navbar */
+        .custom-nav {
+            background-color: #f5f5f5;
+            border-radius: 30px;
+            padding: 10px 30px;
+            display: inline-flex;
+            gap: 25px;
+        }
+
+        .custom-nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #0d1b7e;
+            text-align: center;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-radius: 15px;
+        }
+
+        /* Perfil docente */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+        }
+
+        .social-icons a {
+            color: #0d1b7e;
+            margin: 0 6px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1b7e;
+            color: #fff;
+            padding: 40px 0;
+        }
+
+        footer .social-icons a {
+            color: #fff;
+            font-size: 1.4rem;
+        }
+
+/* ==============================
+   TIPOGRAFIA FLUIDA
+================================ */
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+h2.section-title {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+}
+
+p {
+    font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+}
+
+/* ==============================
+   HEADER (HERO)
+================================ */
+
+/* ==============================
+   LOGO DO HEADER – RESPONSIVA
+================================ */
+.hero-logo {
+    width: clamp(220px, 32vw, 420px);
+    max-width: 100%;
+    height: auto;
+}
+
+
+.hero {
+    padding: clamp(60px, 10vw, 100px) 0;
+}
+
+.hero img {
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Mobile: logo abaixo do texto */
+@media (max-width: 767px) {
+    .hero .row {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero img {
+        margin-bottom: 30px;
+    }
+}
+
+/* ==============================
+   NAV INSTITUCIONAL – LabNa
+================================ */
+.custom-nav {
+    background: linear-gradient(135deg, #0d1b7e, #09135c);
+    border-radius: 40px;
+    padding: 14px 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    box-shadow: 0 8px 24px rgba(13, 27, 126, 0.25);
+}
+
+/* Links */
+.custom-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.2s ease;
+}
+
+/* Hover elegante */
+.custom-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Item ativo (opcional, se quiser marcar seção atual depois) */
+.custom-nav a.active {
+    background-color: #ffffff;
+    color: #0d1b7e;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .custom-nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 20px;
+    }
+
+    .custom-nav a {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+}
+
+
+/* ==============================
+   SECTIONS
+================================ */
+section {
+    padding: clamp(50px, 8vw, 80px) 0;
+}
+
+/* ==============================
+   CARDS (ARTIGOS & DOCENTES)
+================================ */
+.card {
+    padding: clamp(20px, 4vw, 30px);
+}
+
+.card h5 {
+    font-size: 1.05rem;
+}
+
+/* Cards ocupam largura total no mobile */
+@media (max-width: 767px) {
+    .card {
+        margin-bottom: 10px;
+    }
+}
+
+/* ==============================
+   PERFIL DOCENTE
+================================ */
+.profile-img {
+    width: clamp(90px, 20vw, 120px);
+    height: clamp(90px, 20vw, 120px);
+}
+
+/* ==============================
+   FOOTER RESPONSIVO
+================================ */
+footer img {
+    max-width: 120px;
+}
+
+@media (max-width: 767px) {
+    footer .row {
+        text-align: center;
+    }
+
+    footer .d-flex {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    footer .social-icons {
+        margin-top: 16px;
+    }
+}
+
+/* ==============================
+   SVG BACKGROUND – CONTROLE MOBILE
+================================ */
+@media (max-width: 767px) {
+    .labna-bg,
+    .astro-bg {
+        opacity: 0.45;
+        transform: scale(1.2);
+    }
+}
+
+
+/* ==============================
+   NAVBAR STICKY – LabNa
+================================ */
+.labna-navbar {
+    padding: 16px 0;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    background-color: transparent;
+}
+
+/* Estado após scroll */
+.labna-navbar.scrolled {
+    background: linear-gradient(135deg, #0d1b7e, #09135c);
+    box-shadow: 0 8px 24px rgba(13, 27, 126, 0.35);
+}
+
+/* ==============================
+   MENU DESKTOP CENTRAL
+================================ */
+.custom-nav {
+    background: linear-gradient(135deg, #0d1b7e, #09135c);
+    border-radius: 40px;
+    padding: 14px 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.custom-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.custom-nav a:hover {
+    background-color: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   BOTÃO HAMBURGUER
+================================ */
+.labna-toggler {
+    border: none;
+}
+
+.labna-toggler .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ==============================
+   OFFCANVAS MOBILE
+================================ */
+.labna-offcanvas {
+    background: linear-gradient(180deg, #0d1b7e, #09135c);
+    color: #ffffff;
+    height: 100vh;
+}
+
+.labna-offcanvas .offcanvas-title {
+    font-weight: 600;
+}
+
+.labna-offcanvas .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+}
+
+.labna-offcanvas a {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.labna-offcanvas a:hover {
+    opacity: 0.8;
+}
+
+/* ==============================
+   FOOTER – LOGOS MOBILE SIDE BY SIDE
+================================ */
+@media (max-width: 767px) {
+    footer .footer-logos {
+        flex-direction: row !important;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .hero-logo {
+        width: 460px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero .row {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero img {
+        margin-bottom: 30px;
+    }
+}
+
+/* ==============================
+   LER MAIS / LER MENOS
+================================ */
+.more-text {
+    display: none;
+}
+
+.read-more-btn {
+    background: none;
+    border: none;
+    color: #0d1b7e;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.read-more-btn:hover {
+    opacity: 0.75;
+}
+
+
+    </style>
+</head>
+
+<script>
+const navbar = document.querySelector(".labna-navbar");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 60) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+</script>
+
+
+
+
+
+<body>
+
+<!-- HEADER -->
+<div class="container hero">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+    <div style="max-width: 520px;">
+        <h1>Laboratório de Neuroquímica<br>e Biologia Celular</h1>
+        <p class="mt-3">
+            Dedicado ao estudo das células gliais e suas interações no sistema nervoso central, no último quinquênio o grupo alcançou expansão em número de pesquisadores, recursos humanos formados e produção científica.
+        </p>
+        <a href="#sobre" class="btn btn-primary mt-3">Ler mais sobre</a>
+    </div>
+</div>
+        <div class="col-md-6 text-center">
+            <!-- Logo -->
+            <img src="logo.png" alt="LabNa Logo" class="hero-logo img-fluid">
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR RESPONSIVA -->
+<nav class="navbar navbar-expand-lg labna-navbar sticky-top">
+    <div class="container justify-content-center">
+
+        <!-- Botão Mobile -->
+        <button class="navbar-toggler labna-toggler"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasLabna"
+                aria-controls="offcanvasLabna">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu Desktop -->
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
+            <div class="custom-nav">
+                <a href="#sobre">Sobre</a>
+                <a href="#artigos">Publicações</a>
+                <a href="#docentes">Coordenação</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- OFFCANVAS MOBILE -->
+<div class="offcanvas offcanvas-top labna-offcanvas" tabindex="-1" id="offcanvasLabna">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body text-center">
+        <a href="#sobre" data-bs-dismiss="offcanvas">Sobre</a>
+        <a href="#artigos" data-bs-dismiss="offcanvas">Publicações</a>
+        <a href="#docentes" data-bs-dismiss="offcanvas">Coordenação</a>
+        <a href="#contato" data-bs-dismiss="offcanvas">Contato</a>
+    </div>
+</div>
+
+
+
+<!-- SECTION SOBRE O LABORATÓRIO -->
+<section id="sobre">
+    <div class="container">
+        <h2 class="section-title">Sobre o Laboratório</h2>
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-muted fs-5">
+                    Dedicado ao estudo das células gliais e suas interações no sistema nervoso central, no último quinquênio o grupo alcançou expansão em número de pesquisadores, recursos humanos formados e produção científica. Tal expansão advém de cooperações efetivamente estabelecidas com grupos de pesquisa do país e do exterior, as quais envolvem desenvolvimento de projetos, co-orientações de alunos, estágios pós-doutorais, estágios sanduíches. e publicações conjuntas em expansão.
+                </p>
+
+                <p class="text-muted">
+                    Cooperações foram estimuladas por Programas (Casadinho, PROCAD) e se expandem pelo CsF e INCT de Neurociência Translacional, viabilizando interação dos pesquisadores com a comunidade científica dedicada ao estudo das células gliais.
+                </p>
+
+                <p class="text-muted">
+                    A principal repercussão do trabalho do grupo está na formação de RH, através dos 8 diferentes programas de PG nos quais os pesquisadores principais encontram-se credenciados e na inserção de egressos no quadro docente de instituições do Estado ou da região.
+                </p>
+            </div>
+
+            <div class="col-md-6 text-center">
+                <div class="card p-4">
+                    <h5 class="mb-3">Linhas de Pesquisa</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li>🧠 Neuroquímica e Neurotransmissão</li>
+                        <li>🔬 Biologia Celular Aplicada</li>
+                        <li>🧪 Modelos Experimentais em Neurociência</li>
+                        <li>📊 Divulgação Científica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- SECTION ARTIGOS -->
+<section id="artigos" class="bg-light">
+    <div class="container">
+        <h2 class="section-title">Publicações</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <h5>IX Simpósio Internacional de Neuroquímica e Patofisiologia da Célula Glial</h5>
+                    <img src="exe1.png" alt="LabNa Logo" class="img-fluid" style="max-width: 300px;">
+                    <p class="text-muted mt-2">
+                        Fique Atento: Inscrição será aberta em breve!
+                    </p>
+                    <a href="#" class="text-primary fw-semibold">Ler artigo</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <h5>Que tal conhecer um pouco mais sobre nossas produções?</h5>
+                    <img src="exe2.png" alt="LabNa Logo" class="img-fluid" style="max-width: 300px;">
+                    <p class="text-muted mt-2">
+                        <a href="https://journals.library.ualberta.ca/jpps/index.php/JPPS/article/view/30103">Confira!</a>
+                        </p>
+                    <a href="#" class="text-primary fw-semibold">Ler artigo</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <h5>Mesa de Discussão</h5>
+                    <img src="exe3.png" alt="LabNa Logo" class="img-fluid" style="max-width: 300px;">
+                    <p class="text-muted mt-2">
+                        Tratamento de células de glioblastomas humano quimioresistentes com aromas, derivados de sintese ou nanoestrturados para o desenvolvimento de novas terapias adjuvantes.
+                    </p>
+                    <a href="#" class="text-primary fw-semibold">Ler artigo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION CORPO DOCENTE -->
+<section id="docentes">
+    <div class="container">
+        <h2 class="section-title">Coordenação</h2>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100">
+                    <img src="docente1.png" class="profile-img" alt="Docente">
+                    <h5>Profª Drª Silvia Lima Costa</h5>
+                    <p class="text-muted">Graduado em Medicina Veterinária pela Universidade Federal da Bahia - UFBA (1990), Mestre em Imunologia pela UFBA (1996), Doutor em Neurociências - Université de Paris XII (Paris-Val-de-Marne) (2000) com pós-doutorado em Neurociências - INSERM U894 U- Paris V (2008), Professor Visitante de Neuroimonologia no Instituto Cajal de Madrid CSIC (2011) , Professor Visitante de Neurofarmacologia na University of Portsmouth (2017) e de Professor Visitante da Macquarie University Centre for Motor Neuron Disease Research em Sydney (2022).<span class="more-text"> Professor Titular de Bioquímica da Universidade Federal da Bahia (UFBA), Professor Permanente, Coordenador do Programa de Pós-graduação em Imunologia da UFBA (2012 a 2015, e 2020 a 2023), Professor Permanente do Programas de Pós-graduação em Ciência Animal nos Trópicos (UFBA), e do Programa de Pós-graduação em neurociencia Trasnlacional (PGNET-UFBRJ) e Professor Colaborador do Programa de Pós-graduação em Biotecnologia da Universidade Estadual de Feira de Santana, Pesquisador CNPq Nivel 1D (BF), Pesquisador Principal e Coordenador do Laboratório de Neuroquímica e Biologia Celular do Instituto de Ciências da Saúde da UFBA. Pesquisador do INCT- Neurociência Translacional e do INCT- Excitotoxicidade e Neuroproteção (MCT/CNPq). Referee de Toxicology In Vitro, Official Journal of The European Society of Toxicology, Neuropharmacology, Anais da Academia Brasileira de Ciências, Brazilian Journal of Health and Animal Production, Neurotoxicology, Frontiers in etc. Membro convidado do Corpo Editorial do jornal International Journal of Tryptophan Research Consultor do Programa Ibero-Americano de Ciência y Tecnologia para el Desarrollo. Tem experiência na área de Ciências Biológicas, com ênfase em Farmacologia Bioquímica e Molecular, Neurociências e Imunologia, atuando principalmente nos seguintes temas: glia, glioma, microglia, neurotoxicidade, neuroinflamação e resposta imune, flavonoides, alcaloides, plantas medicinais e tóxicas. (Texto informado pelo autor)</span></p>
+                    <button class="read-more-btn">Ler mais</button>
+                    <div class="social-icons">
+                        <a href="https://buscatextual.cnpq.br/buscatextual/visualizacv.do"><i class="bi bi-file-person-fill"></i></a>
+                        <a href="#"><i class="bi bi-envelope"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100">
+                    <img src="docente2.png" class="profile-img" alt="Docente">
+                    <h5>Profª Drª Maria de Fátima Dias Costa</h5>
+                    <p class="text-muted">Graduada em Medicina é doutora em Neurociências - Universidade de Paris XII. Professora Titular de Bioquímica Médica vinculada à Universidade Federal da Bahia, tem pós-doutorado pela Universidade Paris-Val-de-Marne. Atua nas nas áreas de Bioquímica e Neurociências, desenvolvendo projetos voltados para os seguintes temas: interação neurônio-glia, neurotoxicidade, neuroinflamação e resposta imune do sistema nervoso a agentes inflamatórios, modulação da neuroinflamação por flavonoides e outras plantas medicinais, Orienta alunos <span class="more-text"> nos programas de Imunologia e Processos Interativos (UFBA) e no Doutorado de Neurociências (UFRJ). É pesquisadora do grupo Laboratório de Neuroquímica (ICS-UFBA) e do INCT de Neurociência Translacional (INNT); atua ainda em planejamento, gestão de atividades de pesquisa e pós-graduação e em avaliações institucionais. (Texto informado pelo autor)</span></p>
+                    <button class="read-more-btn">Ler mais</button>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-file-person-fill"></i></a>
+                        <a href="#"><i class="bi bi-envelope"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato" class="footer-bg">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Logos à esquerda -->
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-4 footer-logos">
+                    <img src="ufba-logo.png" alt="UFBA" style="max-height: 80px;">
+                    <img src="logo.png" alt="LabNq" style="max-height: 90px;">
+            </div>
+
+                <p class="small mt-2 mb-0">
+                    Laboratório de Neuroquímica e Biologia Celular · UFBA
+                </p>
+            </div>
+
+            <!-- Redes sociais à direita -->
+            <div class="col-md-6 text-center text-md-end">
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="border-light my-4">
+
+        <div class="text-center">
+            <p class="small mb-0">
+                © 2026 LabNq · Universidade Federal da Bahia
+            </p>
+        </div>
+    </div>
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+document.querySelectorAll(".read-more-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const paragraph = btn.previousElementSibling;
+        const moreText = paragraph.querySelector(".more-text");
+
+        const isExpanded = moreText.style.display === "inline";
+
+        moreText.style.display = isExpanded ? "none" : "inline";
+        btn.textContent = isExpanded ? "Ler mais" : "Ler menos";
+    });
+});
+</script>
+
+
+</body>
+<!-- SVG BACKGROUND INSPIRADO NA LOGO LabNa -->
+<svg class="labna-bg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+    <defs>
+        <radialGradient id="labnaGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0d1b7e" stop-opacity="0.18"/>
+            <stop offset="70%" stop-color="#0d1b7e" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#0d1b7e" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <!-- Núcleo central -->
+    <circle cx="600" cy="600" r="90" fill="url(#labnaGlow)" />
+
+    <!-- Pétalas geométricas (inspiração direta da logo) -->
+    <g fill="none" stroke="#0d1b7e" stroke-opacity="0.15" stroke-width="6">
+        <path d="M600 260
+                 C740 360, 740 840, 600 940
+                 C460 840, 460 360, 600 260 Z"/>
+
+        <path d="M260 600
+                 C360 460, 840 460, 940 600
+                 C840 740, 360 740, 260 600 Z"/>
+
+        <path d="M400 350
+                 C600 300, 900 600, 850 800
+                 C600 900, 300 600, 400 350 Z"/>
+
+        <path d="M800 350
+                 C900 600, 600 900, 350 800
+                 C300 600, 600 300, 800 350 Z"/>
+    </g>
+
+    <!-- Pontos sinápticos -->
+    <g fill="#0d1b7e" opacity="0.18">
+        <circle cx="600" cy="260" r="6"/>
+        <circle cx="600" cy="940" r="6"/>
+        <circle cx="260" cy="600" r="6"/>
+        <circle cx="940" cy="600" r="6"/>
+        <circle cx="400" cy="350" r="6"/>
+        <circle cx="800" cy="350" r="6"/>
+        <circle cx="850" cy="800" r="6"/>
+        <circle cx="350" cy="800" r="6"/>
+    </g>
+</svg>
+
+
+
+</html>
